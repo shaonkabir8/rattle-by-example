@@ -1,0 +1,10 @@
+=== Unit tests (no proofs) ===
+Tests pass.
+
+=== Rattle proof ===
+error: proof obligation failed
+  at src/main.rt:7:5
+  goal: a - b does not underflow
+  known: a: u8, b: u8
+  hint: add `requires { b ≤ a }` or guard with `if a > b`
+PROOF FAILED — this is the point.
