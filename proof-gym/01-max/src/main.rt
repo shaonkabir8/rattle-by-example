@@ -1,0 +1,12 @@
+#![dialect(Rattle)]
+
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+ensures { result ≡ specs.larger x y }
+{
+    // TODO: return the larger value.
+    // Proof currently fails because this returns x unconditionally.
+    x
+}
+
+fn main() {}
