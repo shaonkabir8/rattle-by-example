@@ -1,0 +1,16 @@
+#![dialect(Rattle)]
+
+pub struct Vec<T> {
+    buffer: *mut T,
+    len: usize,
+}
+
+impl<T> Vec<T> {
+    #[total]
+    pub fn at(&self, index: usize) -> &T
+    {
+        unsafe { &*self.buffer.add(index) }
+    }
+}
+
+fn main() {}
