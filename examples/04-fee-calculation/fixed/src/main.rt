@@ -1,0 +1,11 @@
+#![dialect(Rattle)]
+
+#[total]
+pub fn fee(amount: u64, bps: u64) -> u64
+requires { bps ≤ 10000 }
+ensures { result ≡ (amount * bps + 5000) / 10000 }
+{
+    (amount * bps + 5000) / 10000
+}
+
+fn main() {}
