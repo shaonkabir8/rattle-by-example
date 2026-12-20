@@ -1,0 +1,10 @@
+#![dialect(Rattle)]
+
+#[total]
+pub fn abs_diff(a: u8, b: u8) -> u8
+ensures { result ≡ specs.abs_diff a b }
+{
+    a - b
+}
+
+fn main() {}
