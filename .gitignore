@@ -1,0 +1,7 @@
+build/
+target/
+.rattle/
+*.o
+*.out
+.DS_Store
+scaffold.sh
