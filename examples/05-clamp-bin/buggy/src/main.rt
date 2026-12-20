@@ -1,0 +1,11 @@
+#![dialect(Rattle)]
+
+#[total]
+pub fn clamp_bin(index: u64, count: u64) -> u64
+requires { 0 < count }
+ensures { result < count }
+{
+    if index < count { index } else { index }
+}
+
+fn main() {}
