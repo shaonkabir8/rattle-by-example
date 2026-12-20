@@ -1,0 +1,10 @@
+#![dialect(Rattle)]
+
+#[total]
+pub fn sat_add(a: u8, b: u8) -> u8
+ensures { result ≡ specs.sat_add a b }
+{
+    a.wrapping_add(b)
+}
+
+fn main() {}
