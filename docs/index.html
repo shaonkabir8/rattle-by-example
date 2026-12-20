@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'">
+    <style>
+/* ---------- DESIGN TOKENS (hand-authored, synced from config.js) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --bg-elev: #ffffff;
+  --fg: #0a0a0a;
+  --fg-muted: #525252;
+  --fg-subtle: #a3a3a3;
+  --border: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --muted: #f3f3f5;
+  --code-bg: #f7f7f8;
+  --accent: #7c5cff;
+  --accent-soft: rgba(124, 92, 255, 0.1);
+  --accent-strong: #6b4fdb;
+  --accent-fg: #131313;
+  --accent-contrast: #ffffff;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --pink: #ec4899;
+  --brand-a: #7c5cff;
+  --brand-b: #ec4899;
+  --font: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --header-h: 56px;
+  --rail-w: 264px;
+  --container: 1200px;
+  --transition: 160ms cubic-bezier(.2,.7,.2,1);
+  --spring: 520ms cubic-bezier(.16,1,.3,1);
+  --scrollbar-thumb: color-mix(in oklab, var(--accent) 42%, var(--border));
+  --scrollbar-thumb-hover: var(--accent);
+
+  /* Mermaid diagram color tokens (light) */
+  --rb-buggy-bg: #fee2e2;
+  --rb-danger: #dc2626;
+  --rb-danger-fg: #991b1b;
+  --rb-fixed-bg: #dcfce7;
+  --rb-success: #16a34a;
+  --rb-success-fg: #166534;
+  --rb-fail-bg: #fecaca;
+  --rb-pass-bg: #bbf7d0;
+  --rb-contract-bg: #eef2ff;
+  --rb-accent: #4f46e5;
+  --rb-accent-fg: #1e1b4b;
+  --rb-decision-bg: #dbeafe;
+  --rb-blue: #2563eb;
+  --rb-blue-fg: #1e3a8a;
+  --rb-test-bg: #fef3c7;
+  --rb-amber: #d97706;
+  --rb-amber-fg: #78350f;
+  --rb-edge: #7c5cff;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08080c;
+  --bg-elev: #0f0f15;
+  --fg: #f5f5f7;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --border: #1e1e26;
+  --border-strong: #2e2e38;
+  --muted: #15151c;
+  --code-bg: #0c0c12;
+  --accent: #8c70ff;
+  --accent-soft: rgba(140, 112, 255, 0.14);
+  --accent-strong: #a38dff;
+  --accent-fg: #fafafa;
+  --accent-contrast: #131313;
+  --success: #4ade80;
+  --danger: #f87171;
+  --green: #4ade80;
+  --blue: #60a5fa;
+  --brand-a: #8c70ff;
+  --brand-b: #f472b6;
+  --scrollbar-thumb: color-mix(in oklab, var(--accent) 55%, var(--border));
+  --scrollbar-thumb-hover: var(--accent-strong);
+
+  /* Mermaid diagram color tokens (dark) */
+  --rb-buggy-bg: #3d1f1f;
+  --rb-danger: #f87171;
+  --rb-danger-fg: #fca5a5;
+  --rb-fixed-bg: #143d1f;
+  --rb-success: #4ade80;
+  --rb-success-fg: #86efac;
+  --rb-fail-bg: #4d1f1f;
+  --rb-pass-bg: #143d1f;
+  --rb-contract-bg: #1e1b4b;
+  --rb-accent: #8c70ff;
+  --rb-accent-fg: #c4b5fd;
+  --rb-decision-bg: #1e3a8a;
+  --rb-blue: #60a5fa;
+  --rb-blue-fg: #93c5fd;
+  --rb-test-bg: #4d3a0f;
+  --rb-amber: #fbbf24;
+  --rb-amber-fg: #fde68a;
+  --rb-edge: #8c70ff;
+}
+/* ---------- RESET / BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+*::-webkit-scrollbar { width: 12px; height: 12px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; border: 3px solid var(--bg); background-clip: padding-box; transition: background 200ms ease; }
+*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); background-clip: padding-box; border: 3px solid var(--bg); }
+*::-webkit-scrollbar-corner { background: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+code, pre, kbd { font-family: var(--mono); font-size: .875em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 13px; font-weight: 600; transform: translateY(-200%); transition: transform var(--transition); }
+.skip:focus { transform: translateY(0); }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+@media (max-width: 767px) { .container { padding-inline: 16px; } }
+/* ---------- HEADER ---------- */
+.site-header { position: sticky; top: 0; z-index: 60; height: var(--header-h); background: var(--bg); border-bottom: 1px solid var(--border); }
+.site-header.motion-nav { transition: background-color 300ms cubic-bezier(.25,.1,.25,1), backdrop-filter 300ms cubic-bezier(.25,.1,.25,1); }
+.site-header.motion-nav.is-scrolled { background-color: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: saturate(180%) blur(20px); }
+.nav-shell { height: 100%; display: flex; align-items: center; gap: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; flex-shrink: 0; }
+@media (max-width: 480px) { .brand span:last-child { display: none; } }
+.brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--fg); color: var(--bg); font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.desktop-nav { display: flex; align-items: center; gap: 2px; }
+.desktop-nav a { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; color: var(--fg); transition: background var(--transition); }
+.desktop-nav a:hover { background: var(--muted); }
+@media (max-width: 767px) { .desktop-nav { display: none; } }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.star-badge, .npm-link, .search-trigger { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; color: var(--fg); transition: background var(--transition), color var(--transition); }
+.star-badge:hover, .npm-link:hover, .search-trigger:hover { background: var(--muted); }
+.star-badge svg, .npm-link svg, .search-trigger svg { width: 16px; height: 16px; }
+.search-trigger { color: var(--fg-muted); }
+.search-trigger kbd { font-family: var(--mono); font-size: 10px; padding: 1px 5px; border: 1px solid var(--border); border-radius: 3px; color: var(--fg-subtle); }
+@media (max-width: 767px) { .search-trigger kbd { display: none; } }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); transition: background var(--transition); }
+.theme-toggle:hover { background: var(--muted); }
+.theme-toggle svg { width: 16px; height: 16px; color: var(--fg); }
+html[data-theme="light"] .sun-icon { display: none; }
+html[data-theme="dark"] .moon-icon { display: none; }
+.mobile-menu-toggle { display: none; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); }
+.mobile-menu-toggle:hover { background: var(--muted); }
+.mobile-menu-toggle svg { width: 18px; height: 18px; color: var(--fg); }
+@media (max-width: 960px) { .mobile-menu-toggle { display: inline-flex; } }
+/* ---------- LAYOUT ---------- */
+.layout { max-width: var(--container); margin-inline: auto; padding-inline: 24px; display: grid; grid-template-columns: var(--rail-w) minmax(0,1fr); gap: 48px; border-top: 1px solid var(--border); padding-top: 48px; padding-bottom: 80px; position: relative; }
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0,1fr); gap: 0; } }
+@media (max-width: 767px) { .layout { padding-inline: 16px; } }
+.content { min-width: 0; padding-top: 0; }
+@media (max-width: 960px) { .content { padding-top: 32px; } }
+/* ---------- RAIL ---------- */
+.rail { position: sticky; top: calc(var(--header-h) + 24px); height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; padding-right: 8px; font-size: 14px; }
+@media (max-width: 960px) { .rail { position: fixed; top: var(--header-h); left: 0; bottom: 0; height: auto; width: min(320px,86vw); padding: 24px 16px; background: var(--bg-elev); border-right: 1px solid var(--border); z-index: 56; overflow-y: auto; transform: translateX(-100%); transition: transform 220ms cubic-bezier(.2,.7,.2,1); box-shadow: 0 20px 60px -20px rgba(0,0,0,.4); } .rail.open { transform: translateX(0); } }
+.rail-group { margin-bottom: 24px; }
+.rail-group h4 { margin: 0 0 8px; padding-inline: 12px; font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-subtle); }
+.rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.rail-list a { display: block; padding: 6px 12px; border-radius: var(--radius-sm); color: var(--fg-muted); font-size: 14px; border-left: 2px solid transparent; transition: color var(--transition), background var(--transition), border-color var(--transition); }
+.rail-list a:hover { color: var(--fg); background: var(--muted); }
+.rail-list a.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 500; }
+.rail-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 55; opacity: 0; transition: opacity 180ms ease; }
+.rail-backdrop.open { opacity: 1; }
+@media (max-width: 960px) { .rail-backdrop { display: block; pointer-events: none; } .rail-backdrop.open { pointer-events: auto; } }
+/* ---------- HERO ---------- */
+.hero { max-width: var(--container); margin-inline: auto; padding: 96px 24px 80px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+@media (max-width: 767px) { .hero { padding: 64px 20px 56px; } }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev); font-size: 13px; font-weight: 500; color: var(--fg-muted); }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 999px; background: linear-gradient(135deg, var(--brand-a), var(--brand-b)); }
+.hero-title { margin: 0; max-width: 20ch; font-size: clamp(40px,6vw,64px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; background: linear-gradient(180deg, var(--fg) 60%, color-mix(in oklab, var(--fg) 70%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 767px) { .hero-title { font-size: 36px; } }
+.hero-lede { margin: 0; max-width: 56ch; font-size: clamp(16px,1.3vw,19px); line-height: 1.65; color: var(--fg-muted); text-wrap: pretty; }
+.hero-lede strong { color: var(--fg); font-weight: 600; }
+.hero-lede code { font-family: var(--mono); font-size: .85em; padding: 1px 6px; border-radius: 4px; background: var(--code-bg); border: 1px solid var(--border); color: var(--fg); }
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+/* ---------- TERMINAL ---------- */
+.terminal { width: 100%; max-width: 34rem; margin-top: 8px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elev); overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 16px 40px -20px color-mix(in oklab, var(--brand-a) 28%, transparent); text-align: left; }
+html[data-theme="dark"] .terminal { box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 24px 60px -20px color-mix(in oklab, var(--brand-a) 40%, transparent); }
+.terminal-chrome { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--muted); }
+@media (max-width: 767px) { .terminal-chrome { padding: 6px 10px; } }
+.terminal-dots { display: inline-flex; gap: 6px; flex-shrink: 0; }
+.terminal-dots span { width: 11px; height: 11px; border-radius: 999px; background: #ff5f57; }
+.terminal-dots span:nth-child(2) { background: #febc2e; }
+.terminal-dots span:nth-child(3) { background: #28c840; }
+@media (max-width: 767px) { .terminal-dots { display: none; } }
+.pkg-tabs { display: flex; gap: 2px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.pkg-tabs::-webkit-scrollbar { display: none; }
+.pkg-tab { height: 26px; padding: 0 9px; border-radius: 6px; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--fg-muted); transition: background var(--transition), color var(--transition); }
+.pkg-tab:hover { background: color-mix(in oklab, var(--border) 60%, transparent); color: var(--fg); }
+.pkg-tab[aria-selected="true"] { background: var(--bg-elev); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.terminal-actions { margin-left: auto; display: flex; gap: 2px; flex-shrink: 0; }
+.terminal-actions .icon-btn { width: 28px; height: 28px; }
+.terminal-actions .icon-btn svg { width: 16px; height: 16px; }
+.terminal-actions .check-icon { display: none; color: var(--success); }
+.terminal-actions.copied .copy-icon { display: none; }
+.terminal-actions.copied .check-icon { display: block; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: var(--radius-sm); color: var(--fg-muted); transition: background var(--transition), color var(--transition); }
+.icon-btn:hover { background: var(--muted); color: var(--fg); }
+.icon-btn svg { width: 18px; height: 18px; }
+.terminal-body { padding: 14px 16px; font-family: var(--mono); font-size: 14px; line-height: 1.55; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; min-height: 52px; color: var(--fg); }
+@media (max-width: 767px) { .terminal-body { font-size: 13px; padding: 12px 14px; } }
+.prompt { display: inline-flex; gap: 8px; flex-shrink: 0; user-select: none; font-weight: 500; }
+.prompt .arrow { color: var(--green); font-weight: 700; }
+.prompt .path { color: var(--blue); }
+.typed { white-space: pre-wrap; word-break: break-all; color: var(--fg); }
+.caret { display: inline-block; width: 9px; height: 1.05em; background: currentColor; margin-left: 2px; vertical-align: middle; animation: blink 1.06s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; opacity: .7; } }
+@keyframes blink { 0%,45% { opacity: 1; } 45.01%,100% { opacity: 0; } }
+/* ---------- BUTTONS ---------- */
+.button { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; transition: background var(--transition), opacity var(--transition), border-color var(--transition); }
+.button-primary { background: var(--accent-fg); color: var(--accent-contrast); }
+.button-primary:hover { opacity: .88; }
+.button-secondary { border: 1px solid var(--border); background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.button-secondary:hover { background: var(--muted); }
+/* ---------- SECTIONS ---------- */
+.section { scroll-margin-top: calc(var(--header-h) + 24px); margin-bottom: 64px; }
+.section:last-of-type { margin-bottom: 0; }
+.section h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+.section h3 { margin: 32px 0 10px; font-size: 18px; line-height: 1.3; font-weight: 600; }
+.section p { margin: 0 0 16px; color: var(--fg-muted); }
+.section p strong { color: var(--fg); font-weight: 600; }
+.section code { padding: 1px 6px; border-radius: 4px; background: var(--code-bg); border: 1px solid var(--border); font-size: .85em; color: var(--fg); }
+.section ul, .section ol { margin: 0 0 20px; padding-left: 22px; color: var(--fg-muted); }
+.section li { margin: 6px 0; }
+.section li::marker { color: var(--fg-subtle); }
+.sec-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; font-family: var(--mono); font-size: .68rem; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: .08em; }
+.sec-meta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+/* ---------- TABLES ---------- */
+.table-wrap { margin: 16px 0 24px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-elev); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-wrap thead { background: var(--muted); }
+.table-wrap th { text-align: left; padding: 10px 14px; font-weight: 600; font-size: 13px; color: var(--fg); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.table-wrap td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--fg-muted); vertical-align: top; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap tbody tr:hover td { background: color-mix(in oklab, var(--muted) 60%, transparent); }
+@media (max-width: 767px) { .table-wrap { font-size: 13px; } .table-wrap th, .table-wrap td { padding: 9px 11px; } }
+.sig { color: var(--accent); font-weight: 500; white-space: nowrap; font-family: var(--mono); font-size: 13px; }
+.yes { color: var(--success); font-weight: 600; }
+.no { color: var(--danger); font-weight: 600; }
+/* ---------- CALLOUT ---------- */
+.callout { display: flex; gap: .6rem; padding: .7rem .9rem; margin: 1rem 0; background: var(--bg-elev); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: var(--radius-sm); font-size: .8rem; color: var(--fg-muted); }
+.callout .ic { flex-shrink: 0; font-size: .9rem; }
+.callout strong { color: var(--fg); }
+.callout code { font-size: .82em; }
+/* ---------- CODE BLOCKS ---------- */
+.code-block { margin: 16px 0 24px; padding: 16px 18px; border-radius: var(--radius-md); background: #0d0d12; border: 1px solid rgba(255,255,255,.07); overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #e4e4e7; position: relative; }
+.code-block .tok-kw { color: #c792ea; }
+.code-block .tok-str { color: #c3e88d; }
+.code-block .tok-fn { color: #82aaff; }
+.code-block .tok-num { color: #f78c6c; }
+.code-block .tok-op { color: #89ddff; }
+.code-block .tok-com { color: #546e7a; font-style: italic; }
+.motion-line { display: inline-block; }
+.code-block { white-space: pre; }
+@media print { .hero *, #main *, .site-footer * { opacity: 1 !important; transform: none !important; } }
+/* ---------- EXAMPLE CODE ---------- */
+.example-code { margin: 10px 0 4px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--code-bg); border: 1px solid var(--border); font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: var(--fg); overflow-x: auto; position: relative; }
+.example-code code { font-family: inherit; font-size: inherit; padding: 0; background: none; border: none; color: inherit; }
+/* ---------- CODE COPY BUTTON ---------- */
+.code-copy-btn { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; color: var(--fg-muted); transition: opacity 160ms ease, background 160ms ease, color 160ms ease; cursor: pointer; }
+.code-block .code-copy-btn { color: #a1a1aa; }
+.code-block:hover .code-copy-btn,
+.code-block:focus-within .code-copy-btn,
+.example-code:hover .code-copy-btn,
+.example-code:focus-within .code-copy-btn { opacity: 1; }
+.code-copy-btn:hover { background: rgba(255,255,255,0.12); color: #e4e4e7; }
+.example-code .code-copy-btn:hover { background: rgba(0,0,0,0.08); color: var(--fg); }
+.code-copy-btn svg { width: 14px; height: 14px; }
+.code-copy-btn .check-icon { display: none; }
+.code-copy-btn.copied .copy-icon { display: none; }
+.code-copy-btn.copied .check-icon { display: block; color: var(--success); }
+@media (hover: none) { .code-copy-btn { opacity: 1; } }
+/* ---------- MERMAID DIAGRAM CONTAINER ---------- */
+.diagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 24px 0; }
+.diagram-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; overflow: hidden; }
+.diagram-card h4 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--fg); }
+.diagram-card .mermaid { display: flex; justify-content: center; }
+.diagram-card .mermaid svg { max-width: 100%; height: auto; }
+@media (max-width: 600px) { .diagram-grid { grid-template-columns: 1fr; } }
+/* ---------- VIEW TOGGLE (buggy ⇄ fixed) ---------- */
+.view-toggle { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--muted); margin: 12px 0 4px; }
+.view-btn { padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; color: var(--fg-muted); transition: background 160ms ease, color 160ms ease; cursor: pointer; }
+.view-btn:hover { color: var(--fg); }
+.view-btn[aria-selected="true"] { background: var(--bg-elev); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+.view-btn[aria-selected="true"][data-view="buggy"] { color: var(--danger); }
+.view-btn[aria-selected="true"][data-view="fixed"] { color: var(--success); }
+/* ---------- DIAGRAM DIMMING (buggy ⇄ fixed view) ---------- */
+.diagram-card[data-view="buggy"] svg .node.fixed,
+.diagram-card[data-view="buggy"] svg .node.pass { opacity: 0.15 !important; }
+.diagram-card[data-view="fixed"] svg .node.buggy,
+.diagram-card[data-view="fixed"] svg .node.fail { opacity: 0.15 !important; }
+.diagram-card.is-drawn svg .node { transition: opacity 320ms cubic-bezier(.25, .1, .25, 1); }
+/* ---------- DIAGRAM REPLAY BUTTON ---------- */
+.flow-replay { display: flex; align-items: center; gap: 6px; width: fit-content; height: 32px; margin: 10px auto 0; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: background-color 200ms cubic-bezier(.25,.1,.25,1); }
+.flow-replay:hover { background: var(--muted); }
+.flow-replay svg { width: 14px; height: 14px; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .flow-replay { display: none; } }
+/* ---------- STREAM OUTPUT (terminal playback) ---------- */
+.output-stream { margin: 16px 0 24px; padding: 16px 18px; border-radius: var(--radius-md); background: #0d0d12; border: 1px solid rgba(255,255,255,.07); font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #e4e4e7; overflow-x: auto; position: relative; }
+.stream-line { white-space: pre; }
+.stream-line.stream-error { color: #f87171; }
+.stream-line.stream-ok { color: #4ade80; }
+/* ---------- COMMAND PALETTE ---------- */
+.palette-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding-top: 14vh; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+.palette-backdrop[hidden] { display: none; }
+.palette-backdrop.open { opacity: 1; pointer-events: auto; }
+.palette-backdrop.open .palette { transform: translateY(0); }
+.palette { width: min(560px, 92vw); max-height: 70vh; background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: 0 20px 60px -20px rgba(0,0,0,.55); display: flex; flex-direction: column; overflow: hidden; transform: translateY(-8px); transition: transform 160ms ease; }
+.palette-input-wrap { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.palette-input-wrap svg { width: 16px; height: 16px; color: var(--fg-subtle); flex-shrink: 0; }
+.palette-input { flex: 1; height: 24px; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; outline: none; }
+.palette-input::placeholder { color: var(--fg-subtle); }
+.palette-results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; max-height: calc(70vh - 60px); }
+.palette-results li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; color: var(--fg-muted); }
+.palette-results li[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+.palette-results li .palette-context { margin-left: auto; font-size: 11px; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--mono); }
+.palette-results mark { background: var(--accent-soft); color: var(--accent); padding: 0 1px; border-radius: 2px; }
+.palette-empty { padding: 24px 16px; text-align: center; font-size: 13px; color: var(--fg-subtle); }
+.palette-foot { display: flex; gap: 16px; padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--fg-subtle); }
+.palette-foot kbd { font-family: var(--mono); font-size: 10px; padding: 1px 5px; border: 1px solid var(--border); border-radius: 3px; color: var(--fg-muted); }
+/* ---------- FOOTER ---------- */
+.site-footer { position: relative; margin-top: 0; padding: 80px 24px 36px; border-top: 1px solid var(--border); background: radial-gradient(60% 80% at 50% 0%, var(--accent-soft), transparent 70%), var(--bg); }
+.site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 45%, transparent), transparent); pointer-events: none; }
+@media (max-width: 600px) { .site-footer { padding: 64px 20px 28px; } }
+.footer-main { max-width: var(--container); margin: 0 auto; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+@media (max-width: 900px) { .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 600px) { .footer-main { grid-template-columns: 1fr; gap: 36px; } }
+.footer-brand { display: flex; flex-direction: column; gap: 16px; }
+.footer-tagline { margin: 0; max-width: 38ch; font-size: 13.5px; line-height: 1.6; color: var(--fg-muted); }
+.footer-col h4 { margin: 0 0 16px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-subtle); }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { font-size: 14px; color: var(--fg-muted); transition: color 160ms ease; }
+.footer-col a:hover { color: var(--fg); }
+.footer-bottom { max-width: var(--container); margin: 0 auto; padding-top: 32px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--fg-subtle); }
+.footer-bottom p { margin: 0; }
+.footer-bottom a { color: var(--fg-muted); text-decoration: underline; text-underline-offset: 3px; transition: color 160ms ease; }
+.footer-bottom a:hover { color: var(--fg); }
+@media (max-width: 600px) { .footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; } }
+/* ---------- SCROLL CTA ---------- */
+.scroll-cta { position: fixed; bottom: 28px; right: 28px; z-index: 45; display: flex; flex-direction: column; gap: 2px; padding: 5px; border-radius: 999px; background: color-mix(in oklab, var(--bg-elev) 80%, transparent); border: 1px solid var(--border); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 16px 40px -16px rgba(0,0,0,.18); opacity: 0; transform: translateY(20px) scale(.85); pointer-events: none; transition: opacity 280ms cubic-bezier(.16,1,.3,1), transform 520ms cubic-bezier(.16,1,.3,1); }
+.scroll-cta.visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.scroll-cta button { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; color: var(--fg-muted); transition: background 180ms ease, color 180ms ease, transform 320ms cubic-bezier(.16,1,.3,1); }
+.scroll-cta button:hover { background: var(--accent-soft); color: var(--accent); }
+.scroll-cta button:active { transform: scale(.86); }
+.scroll-cta button svg { width: 18px; height: 18px; }
+@media (max-width: 767px) { .scroll-cta { bottom: 20px; right: 16px; } .scroll-cta button { width: 34px; height: 34px; } }
+.scroll-cta-divider { height: 1px; margin: 0 8px; background: var(--border); }
+/* ---------- PRINT / SAVE AS PDF ---------- */
+@media print {
+  @page { margin: 16mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .site-header, .rail, .rail-backdrop, .scroll-cta, .palette-backdrop,
+  .hero-actions, .terminal-chrome, .terminal-actions, .skip,
+  .flow-replay, .view-toggle, .code-copy-btn, .search-trigger { display: none !important; }
+  .layout { display: block !important; max-width: none !important; padding: 0 !important; gap: 0 !important; border-top: 0 !important; }
+  .content, .container { max-width: none !important; padding: 0 !important; }
+  .hero { padding: 0 0 24px !important; }
+  .section { page-break-inside: avoid; break-inside: avoid; margin-bottom: 24px !important; }
+  .diagram-card { page-break-inside: avoid; break-inside: avoid; border: 1px solid #ccc !important; box-shadow: none !important; }
+  .diagram-card svg .node, .diagram-card svg .edgeLabel { opacity: 1 !important; visibility: visible !important; }
+  .diagram-card svg .edgePath path { stroke-dashoffset: 0 !important; }
+  .diagram-card[data-view="buggy"] svg .node.fixed,
+  .diagram-card[data-view="buggy"] svg .node.pass,
+  .diagram-card[data-view="fixed"] svg .node.buggy,
+  .diagram-card[data-view="fixed"] svg .node.fail { opacity: 1 !important; }
+  .example-code { display: none !important; }
+  .example-code[data-code="fixed"] { display: block !important; }
+  .stream-line { opacity: 1 !important; }
+  .code-block, .output-stream { background: #f5f5f5 !important; color: #111 !important; border: 1px solid #ccc !important; }
+  .code-block .tok-kw, .code-block .tok-str, .code-block .tok-fn,
+  .code-block .tok-num, .code-block .tok-op, .code-block .tok-com { color: #111 !important; }
+  .stream-line.stream-error { color: #b91c1c !important; }
+  .stream-line.stream-ok { color: #15803d !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; color: #666; text-decoration: none; }
+  .footer-bottom a::after, .brand::after, .nav-actions a::after { content: ""; }
+  .footer-main { grid-template-columns: 1fr 1fr !important; gap: 24px !important; padding-bottom: 24px !important; }
+  .site-footer { background: none !important; padding: 24px 0 !important; }
+}
+    </style>
+
+    <!-- dropoutlab:head — generated from config.js by `npm run sync`; do not edit by hand -->
+    <title>rattle-by-example — Tests pass. The proof doesn't.</title>
+    <meta name="description" content="A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss. Unofficial &amp; educational.">
+    <meta name="keywords" content="rattle, AnTT, formal verification, contracts, proof obligations, Anthropic, verification, dependently typed, Rust, tutorial, examples">
+    <meta id="metaThemeColor" name="theme-color" content="#fafafa">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, noai, noimageai">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, noai, noimageai">
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, noai, noimageai">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="rattle-by-example">
+    <meta property="og:title" content="rattle-by-example — Tests pass. The proof doesn't.">
+    <meta property="og:description" content="A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss. Unofficial &amp; educational.">
+    <meta property="og:url" content="https://rattle-by-example.is-local.org/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://rattle-by-example.is-local.org/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="rattle-by-example — Tests pass. The proof doesn't.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="rattle-by-example — Tests pass. The proof doesn't.">
+    <meta name="twitter:description" content="A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss. Unofficial &amp; educational.">
+    <meta name="twitter:image" content="https://rattle-by-example.is-local.org/og-image.png">
+    <meta name="twitter:image:alt" content="rattle-by-example — Tests pass. The proof doesn't.">
+    <meta name="twitter:site" content="@shaonkabir8">
+    <meta name="twitter:creator" content="@shaonkabir8">
+    <meta name="author" content="Shaon Kabir">
+    <meta name="copyright" content="© 2026 Shaon Kabir. Apache-2.0 License.">
+    <meta name="dcterms.rights" content="Apache-2.0">
+    <meta name="dcterms.rightsHolder" content="Shaon Kabir">
+    <meta name="dcterms.license" content="https://opensource.org/licenses/Apache-2.0">
+    <meta name="application-name" content="rattle-by-example">
+    <meta name="apple-mobile-web-app-title" content="rattle-by-example">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="canonical" href="https://rattle-by-example.is-local.org/">
+    <link rel="license" href="https://opensource.org/licenses/Apache-2.0">
+    <link rel="author" href="https://github.com/shaonkabir8">
+    <link rel="me" href="https://github.com/shaonkabir8">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="alternate" type="application/atom+xml" title="rattle-by-example releases" href="https://github.com/shaonkabir8/rattle-by-example/releases.atom">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%278%27%20fill%3D%27%237c5cff%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2722%27%20font-family%3D%27monospace%27%20font-size%3D%2714%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3Erb%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#7c5cff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+    <script>(function(){try{var k="rb-theme",d="system",s=localStorage.getItem(k),m=s||d,dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light')}catch(e){}})();</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rattle-by-example.is-local.org/#website","url":"https://rattle-by-example.is-local.org/","name":"rattle-by-example","description":"A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss. Unofficial & educational.","publisher":{"@id":"https://rattle-by-example.is-local.org/#organization"},"inLanguage":"en"},{"@type":"Organization","@id":"https://rattle-by-example.is-local.org/#organization","name":"Shaon Kabir","url":"https://github.com/shaonkabir8","sameAs":["https://github.com/shaonkabir8","https://github.com/shaonkabir8/rattle-by-example"]},{"@type":"SoftwareSourceCode","@id":"https://github.com/shaonkabir8/rattle-by-example#source","name":"rattle-by-example","description":"A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss. Unofficial & educational.","codeRepository":"https://github.com/shaonkabir8/rattle-by-example","programmingLanguage":["HTML","CSS","JavaScript"],"license":"https://opensource.org/licenses/Apache-2.0","author":{"@id":"https://rattle-by-example.is-local.org/#organization"},"version":"1.0.0"},{"@type":"WebPage","@id":"https://rattle-by-example.is-local.org/#webpage","url":"https://rattle-by-example.is-local.org/","name":"rattle-by-example — Tests pass. The proof doesn't.","description":"A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss. Unofficial & educational.","isPartOf":{"@id":"https://rattle-by-example.is-local.org/#website"},"about":{"@id":"https://github.com/shaonkabir8/rattle-by-example#source"},"primaryImageOfPage":"https://rattle-by-example.is-local.org/og-image.png","inLanguage":"en"}]}</script>
+    <style id="dropoutlab-tokens">:root{--font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", ui-sans-serif, "Segoe UI", sans-serif;--mono:ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Space Mono", Consolas, monospace;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--header-h:56px;--rail-w:264px;--container:1200px;--bg:#fafafa;--bg-elev:#ffffff;--fg:#0a0a0a;--fg-muted:#525252;--fg-subtle:#a3a3a3;--border:#e5e5e5;--border-strong:#d4d4d4;--muted:#f3f3f5;--code-bg:#f7f7f8;--accent:#7c5cff;--accent-soft:rgba(124, 92, 255, 0.1);--accent-strong:#6b4fdb;--accent-fg:#131313;--accent-contrast:#ffffff;--success:#16a34a;--danger:#dc2626;--green:#16a34a;--blue:#2563eb;--pink:#ec4899;--brand-a:#7c5cff;--brand-b:#ec4899;}html[data-theme="dark"]{--font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", ui-sans-serif, "Segoe UI", sans-serif;--mono:ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Space Mono", Consolas, monospace;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--header-h:56px;--rail-w:264px;--container:1200px;--bg:#08080c;--bg-elev:#0f0f15;--fg:#f5f5f7;--fg-muted:#a1a1aa;--fg-subtle:#71717a;--border:#1e1e26;--border-strong:#2e2e38;--muted:#15151c;--code-bg:#0c0c12;--accent:#8c70ff;--accent-soft:rgba(140, 112, 255, 0.14);--accent-strong:#a38dff;--accent-fg:#fafafa;--accent-contrast:#131313;--success:#4ade80;--danger:#f87171;--green:#4ade80;--blue:#60a5fa;--brand-a:#8c70ff;--brand-b:#f472b6;}</style>
+    <!-- /dropoutlab:head -->
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header motion-nav" id="top">
+  <div class="container nav-shell">
+    <a class="brand" href="#top" aria-label="rattle-by-example home">
+      <span class="brand-mark" aria-hidden="true">rb</span>
+      <span>rattle-by-example</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="#why">Why</a>
+      <a href="#examples">Examples</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#proof-gym">Proof Gym</a>
+      <a href="#contributing">Contributing</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <a class="star-badge" href="https://github.com/shaonkabir8/rattle-by-example" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span aria-hidden="true">★</span>
+      </a>
+      <a class="npm-link" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer" aria-label="Anthropic Rattle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Rattle
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle appearance">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <button class="mobile-menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="rail" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="intro">
+  <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Anthropic Rattle · Research Preview</span>
+  <h1 class="hero-title">Tests pass.<br>The proof doesn't.</h1>
+  <p class="hero-lede"><strong>rattle-by-example</strong> is a 5-minute tour of Anthropic's Rattle language — and the bugs your unit tests will never see. A green test suite is a sample. A green Rattle build is a proof over the contract.</p>
+
+  <div class="terminal" role="region" aria-label="Quickstart commands">
+    <div class="terminal-chrome">
+      <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="pkg-tabs" role="tablist" aria-label="Install method">
+        <button class="pkg-tab" role="tab" aria-selected="true" id="tab-fast" aria-controls="terminal-body" type="button">Fast path</button>
+        <button class="pkg-tab" role="tab" aria-selected="false" id="tab-source" aria-controls="terminal-body" type="button">Build from source</button>
+      </div>
+      <div class="terminal-actions" id="copyWrap">
+        <button class="icon-btn" id="copyInstall" type="button" aria-label="Copy command">
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+      </div>
+      <span class="visually-hidden" id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div class="terminal-body" id="terminal-body" role="tabpanel" tabindex="0">
+      <span class="prompt" aria-hidden="true"><span class="arrow">➜</span><span class="path">~</span></span>
+      <span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a class="button button-primary" href="#quickstart">Quickstart</a>
+    <a class="button button-secondary" href="#examples">Browse examples</a>
+  </div>
+</section>
+
+<div class="layout">
+  <div class="rail-backdrop" id="railBackdrop" aria-hidden="true"></div>
+  <aside class="rail" id="rail" aria-label="Documentation navigation">
+    <nav>
+      <div class="rail-group">
+        <h4>Overview</h4>
+        <ul class="rail-list">
+          <li><a href="#why">Why tests lie</a></li>
+          <li><a href="#what-is-rattle">What Rattle is</a></li>
+        </ul>
+      </div>
+      <div class="rail-group">
+        <h4>Learn</h4>
+        <ul class="rail-list">
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#proof-gym">Proof Gym</a></li>
+        </ul>
+      </div>
+      <div class="rail-group">
+        <h4>Community</h4>
+        <ul class="rail-list">
+          <li><a href="#contributing">Contributing</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="main" class="content">
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="sec-meta">01 · The problem</div>
+      <h2>Why tests lie (and proofs don't)</h2>
+      <p>A unit test checks the inputs <strong>you remembered to write</strong>. A Rattle contract checks <strong>every input that satisfies <code>requires</code></strong>.</p>
+
+      <div class="diagram-grid">
+        <div class="diagram-card">
+          <h4>The domain vs. the sample</h4>
+          <div class="mermaid">
+flowchart LR
+    D["Input domain<br/>65,536 pairs (u8, u8)"]:::domain
+    D -->|"you write 3"| T["Unit test<br/>3 samples"]:::test
+    D -->|"compiler checks"| P["Rattle proof<br/>all 65,536"]:::proof
+    T --> TF["Green ✅<br/>…but only for 3"]:::fail
+    P --> PP["Proved for all<br/>or build fails"]:::pass
+classDef domain stroke-width:2px
+classDef test stroke-width:2px
+classDef proof stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+          </div>
+        </div>
+
+        <div class="diagram-card">
+          <h4>What a green test hides</h4>
+          <div class="mermaid">
+flowchart TD
+    C["abs_diff(5, 3) → 2<br/>✅ test passes"]:::test
+    C --> D{"a − b safe<br/>for every input?"}:::decision
+    D -->|"yes (proved)"| P["a − b never underflows<br/>all 65,536 inputs"]:::pass
+    D -->|"no (a = 3, b = 5)"| B["u8: 3 − 5 wraps to 254"]:::buggy
+    B --> X["❌ test missed it<br/>❌ build fails"]:::fail
+classDef test stroke-width:2px
+classDef buggy stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+classDef decision stroke-width:2px
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block"><span class="tok-kw">#[total]</span>
+<span class="tok-kw">pub fn</span> <span class="tok-fn">abs_diff</span>(a: <span class="tok-kw">u8</span>, b: <span class="tok-kw">u8</span>) -&gt; <span class="tok-kw">u8</span>
+  <span class="tok-kw">ensures</span> { result ≡ <span class="tok-fn">specs.abs_diff</span> a b }</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Input</th><th>Unit test</th><th>Rattle proof</th></tr></thead>
+          <tbody>
+            <tr><td><code>abs_diff(5, 3)</code></td><td class="yes">✅ passes</td><td class="yes">✅ passes</td></tr>
+            <tr><td><code>abs_diff(3, 5)</code></td><td class="no">❌ underflows</td><td class="no">❌ build fails</td></tr>
+            <tr><td><code>abs_diff(0, 0)</code></td><td class="yes">✅ passes</td><td class="yes">✅ passes</td></tr>
+            <tr><td><strong>All 65,536 input pairs</strong></td><td>—</td><td class="yes">proved</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><span class="ic">💡</span><div>Your test suite can be green. Rattle can still refuse to compile. <strong>That refusal is the feature.</strong></div></div>
+    </section>
+
+    <!-- WHAT IS RATTLE -->
+    <section class="section" id="what-is-rattle">
+      <div class="sec-meta">02 · Context</div>
+      <h2>What Rattle actually is (and isn't)</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>What it is</strong></td><td>A Rust-like, dependently typed language where contracts are AnTT propositions and the compiler discharges proof obligations through a verified backend</td></tr>
+            <tr><td><strong>What it isn't</strong></td><td>Production software. Known limitations, unverified frontend, AnTT itself unverified, and proofs stop at a <em>tested</em> model of x86 and Linux</td></tr>
+            <tr><td><strong>Target</strong></td><td>x86-64 Linux only. No release binaries. Bootstrapping from source takes <strong>4–6 hours on 12 cores / 32 GiB RAM</strong></td></tr>
+            <tr><td><strong>Why it matters</strong></td><td>Debug builds target <strong>10× faster than Rust</strong>, with <strong>&lt;100 ms</strong> incremental compilation — built for AI-agent edit loops</td></tr>
+            <tr><td><strong>Community verdict</strong></td><td>19,000+ GitHub stars in the first two days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><span class="ic">⚠️</span><div><strong>Unofficial &amp; educational.</strong> Rattle is an experimental Anthropic research preview: not maintained, not accepting contributions, not security-audited, and explicitly not for production use. This repository is not affiliated with Anthropic. Pin the Rattle commit you test against.</div></div>
+    </section>
+
+    <!-- EXAMPLES -->
+    <section class="section" id="examples">
+      <div class="sec-meta">03 · Runnable tour</div>
+      <h2>The examples</h2>
+      <p>Every example is <strong>tiny</strong>, <strong>runnable</strong>, and <strong>side-by-side</strong>: <code>buggy/</code> passes tests and fails the proof; <code>fixed/</code> passes both. Toggle between them below.</p>
+
+      <div class="diagram-grid">
+        <!-- 01 abs-diff -->
+        <div class="diagram-card" data-example="01-abs-diff" data-view="buggy">
+          <h4>01 · abs-diff</h4>
+          <div class="mermaid">
+flowchart TD
+    C["abs_diff(a,b)<br/>ensures result ≡ specs.abs_diff a b"]:::contract
+    C --> D{"a > b ?"}:::decision
+    D -->|"yes"| F["a - b"]:::fixed
+    D -->|"no"| B["a - b"]:::buggy
+    B -->|"underflow"| X["PROOF FAILED"]:::fail
+    F -->|"no underflow"| P["PROOF PASSES"]:::pass
+classDef contract stroke-width:2px
+classDef buggy stroke-width:2px
+classDef fixed stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+classDef decision stroke-width:2px
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Code view">
+            <button class="view-btn" role="tab" data-view="buggy" aria-selected="true">Buggy</button>
+            <button class="view-btn" role="tab" data-view="fixed" aria-selected="false">Fixed</button>
+          </div>
+          <pre class="example-code" data-code="buggy"><code>#[total]
+pub fn abs_diff(a: u8, b: u8) -> u8
+  ensures { result ≡ specs.abs_diff a b }
+{
+  a - b   // ❌ underflows when a &lt; b
+}</code></pre>
+          <pre class="example-code" data-code="fixed" hidden><code>#[total]
+pub fn abs_diff(a: u8, b: u8) -> u8
+  ensures { result ≡ specs.abs_diff a b }
+{
+  if a &gt; b { a - b } else { b - a }
+}</code></pre>
+        </div>
+
+        <!-- 02 bounds-check -->
+        <div class="diagram-card" data-example="02-bounds-check" data-view="buggy">
+          <h4>02 · bounds-check</h4>
+          <div class="mermaid">
+flowchart TD
+    C["at(&v, index)<br/>requires index < length"]:::contract
+    C --> D{"index < len ?"}:::decision
+    D -->|"true"| F["unsafe access"]:::fixed
+    D -->|"false"| B["unsafe access"]:::buggy
+    B -->|"out of bounds"| X["PROOF FAILED"]:::fail
+    F -->|"in bounds"| P["PROOF PASSES"]:::pass
+classDef contract stroke-width:2px
+classDef buggy stroke-width:2px
+classDef fixed stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+classDef decision stroke-width:2px
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Code view">
+            <button class="view-btn" role="tab" data-view="buggy" aria-selected="true">Buggy</button>
+            <button class="view-btn" role="tab" data-view="fixed" aria-selected="false">Fixed</button>
+          </div>
+          <pre class="example-code" data-code="buggy"><code>pub fn at(&v: Vec&lt;u8&gt;, index: u8) -&gt; u8
+{
+  // ❌ no requires — caller can pass any index
+  unsafe { *v.as_ptr().add(index as usize) }
+}</code></pre>
+          <pre class="example-code" data-code="fixed" hidden><code>pub fn at(&v: Vec&lt;u8&gt;, index: u8) -&gt; u8
+  requires { index &lt; v.len }
+{
+  unsafe { *v.as_ptr().add(index as usize) }
+}</code></pre>
+        </div>
+
+        <!-- 03 saturating-add -->
+        <div class="diagram-card" data-example="03-saturating-add" data-view="buggy">
+          <h4>03 · saturating-add</h4>
+          <div class="mermaid">
+flowchart TD
+    C["sat_add(a,b)<br/>ensures result ≡ specs.sat_add a b"]:::contract
+    C --> D{"a + b > 255 ?"}:::decision
+    D -->|"yes"| F["if a > 255 - b { 255 } else { a + b }"]:::fixed
+    D -->|"no"| B["a.wrapping_add(b)"]:::buggy
+    B -->|"wrap"| X["PROOF FAILED"]:::fail
+    F -->|"saturate"| P["PROOF PASSES"]:::pass
+classDef contract stroke-width:2px
+classDef buggy stroke-width:2px
+classDef fixed stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+classDef decision stroke-width:2px
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Code view">
+            <button class="view-btn" role="tab" data-view="buggy" aria-selected="true">Buggy</button>
+            <button class="view-btn" role="tab" data-view="fixed" aria-selected="false">Fixed</button>
+          </div>
+          <pre class="example-code" data-code="buggy"><code>pub fn sat_add(a: u8, b: u8) -&gt; u8
+  ensures { result ≡ specs.sat_add a b }
+{
+  a.wrapping_add(b)   // ❌ wraps, doesn't saturate
+}</code></pre>
+          <pre class="example-code" data-code="fixed" hidden><code>pub fn sat_add(a: u8, b: u8) -&gt; u8
+  ensures { result ≡ specs.sat_add a b }
+{
+  if a &gt; 255 - b { 255 } else { a + b }
+}</code></pre>
+        </div>
+
+        <!-- 04 fee-calculation -->
+        <div class="diagram-card" data-example="04-fee-calculation" data-view="buggy">
+          <h4>04 · fee-calculation</h4>
+          <div class="mermaid">
+flowchart TD
+    C["fee(amount, bps)<br/>ensures result ≡ (amount*bps+5000)/10000"]:::contract
+    C --> D{"rounding?"}:::decision
+    D -->|"yes"| F["(amount*bps+5000)/10000"]:::fixed
+    D -->|"no"| B["amount*bps/10000"]:::buggy
+    B -->|"truncation"| X["PROOF FAILED"]:::fail
+    F -->|"rounded"| P["PROOF PASSES"]:::pass
+classDef contract stroke-width:2px
+classDef buggy stroke-width:2px
+classDef fixed stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+classDef decision stroke-width:2px
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Code view">
+            <button class="view-btn" role="tab" data-view="buggy" aria-selected="true">Buggy</button>
+            <button class="view-btn" role="tab" data-view="fixed" aria-selected="false">Fixed</button>
+          </div>
+          <pre class="example-code" data-code="buggy"><code>pub fn fee(amount: u64, bps: u64) -&gt; u64
+  ensures { result ≡ (amount * bps + 5000) / 10000 }
+{
+  amount * bps / 10000   // ❌ truncates, missing rounding
+}</code></pre>
+          <pre class="example-code" data-code="fixed" hidden><code>pub fn fee(amount: u64, bps: u64) -&gt; u64
+  ensures { result ≡ (amount * bps + 5000) / 10000 }
+{
+  (amount * bps + 5000) / 10000
+}</code></pre>
+        </div>
+
+        <!-- 05 clamp-bin -->
+        <div class="diagram-card" data-example="05-clamp-bin" data-view="buggy">
+          <h4>05 · clamp-bin</h4>
+          <div class="mermaid">
+flowchart TD
+    C["clamp_bin(index, count)<br/>ensures result < count"]:::contract
+    C --> D{"index < count ?"}:::decision
+    D -->|"yes"| F["index"]:::fixed
+    D -->|"no"| B["index"]:::buggy
+    B -->|"index == count"| X["PROOF FAILED"]:::fail
+    F -->|"result < count"| P["PROOF PASSES"]:::pass
+classDef contract stroke-width:2px
+classDef buggy stroke-width:2px
+classDef fixed stroke-width:2px
+classDef fail stroke-width:2px
+classDef pass stroke-width:2px
+classDef decision stroke-width:2px
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Code view">
+            <button class="view-btn" role="tab" data-view="buggy" aria-selected="true">Buggy</button>
+            <button class="view-btn" role="tab" data-view="fixed" aria-selected="false">Fixed</button>
+          </div>
+          <pre class="example-code" data-code="buggy"><code>pub fn clamp_bin(index: u64, count: u64) -&gt; u64
+  ensures { result &lt; count }
+{
+  index   // ❌ index == count violates ensures
+}</code></pre>
+          <pre class="example-code" data-code="fixed" hidden><code>pub fn clamp_bin(index: u64, count: u64) -&gt; u64
+  ensures { result &lt; count }
+{
+  if index &lt; count { index } else { count - 1 }
+}</code></pre>
+        </div>
+      </div>
+
+      <p>Each folder contains <code>buggy/</code>, <code>fixed/</code>, <code>run.sh</code>, and a <code>README.md</code> that states the <strong>exact proof obligation</strong> that fails.</p>
+    </section>
+
+    <!-- QUICKSTART -->
+    <section class="section" id="quickstart">
+      <div class="sec-meta">04 · Get started</div>
+      <h2>Quickstart (5 minutes, not 6 hours)</h2>
+      <h3>Fast path — prebuilt toolchain (community-maintained)</h3>
+      <div class="code-block">curl -fsSL https://raw.githubusercontent.com/mikamika06/rattleup/main/install.sh | sh</div>
+      <div class="callout"><span class="ic">ℹ️</span><div>This is the same prebuilt toolchain used by other community Rattle repos. It is <strong>unofficial</strong>; checksums are verified but the compiler binary itself is not.</div></div>
+      <h3>Official path — build from source</h3>
+      <div class="code-block">git clone https://github.com/anthropics/rattle
+cd rattle/rattle
+./bootstrap.sh   # 4–6 hours, 12 cores, 32 GiB RAM</div>
+      <h3>Run the first example</h3>
+      <div class="code-block">cd examples/01-abs-diff
+./run.sh</div>
+      <p>You will see:</p>
+      <div class="output-stream" data-stream>
+        <div class="stream-line stream-ok">=== Unit tests (no proofs) ===</div>
+        <div class="stream-line stream-ok">Tests pass.</div>
+        <div class="stream-line">&nbsp;</div>
+        <div class="stream-line">=== Rattle proof ===</div>
+        <div class="stream-line stream-error">error: proof obligation failed at src/main.rt:7:5</div>
+        <div class="stream-line stream-error">  goal: a - b does not underflow</div>
+        <div class="stream-line stream-error">  known: a: u8, b: u8</div>
+        <div class="stream-line stream-error">  hint: add `requires { b ≤ a }` or guard with `if a > b`</div>
+        <div class="stream-line stream-error">PROOF FAILED — this is the point.</div>
+      </div>
+      <p>Now apply the one-line fix from <code>fixed/src/main.rt</code> and run again. <strong>Proof passes.</strong></p>
+    </section>
+
+    <!-- PROOF GYM -->
+    <section class="section" id="proof-gym">
+      <div class="sec-meta">05 · Practice</div>
+      <h2>Proof Gym</h2>
+      <p><code>proof-gym/</code> contains small “make this verify” tasks. Each starts with a contract and a body that <strong>does not yet prove</strong>. Your job: change the body or add a <code>requires</code> until <code>rattle build</code> succeeds.</p>
+      <h3>Rules</h3>
+      <ul>
+        <li>Do not weaken <code>ensures</code>.</li>
+        <li>Do not add <code>--unproved</code>.</li>
+        <li>One PR = one task.</li>
+      </ul>
+      <p>Start with <a href="https://github.com/shaonkabir8/rattle-by-example/tree/main/proof-gym/01-max" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">proof-gym/01-max/</a>.</p>
+    </section>
+
+    <!-- CONTRIBUTING -->
+    <section class="section" id="contributing">
+      <div class="sec-meta">06 · Community</div>
+      <h2>Contributing</h2>
+      <p>Ways to help:</p>
+      <ul>
+        <li><strong>Add an example</strong> — a function where tests pass but the proof fails, plus the fix.</li>
+        <li><strong>Solve a Proof Gym task</strong> — change the body or add a <code>requires</code>.</li>
+        <li><strong>Improve an explainer</strong> — make the proof obligation clearer.</li>
+      </ul>
+      <p>See <a href="https://github.com/shaonkabir8/rattle-by-example/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">CONTRIBUTING.md</a> for the checklist.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">rb</span>
+        <span>rattle-by-example</span>
+      </a>
+      <p class="footer-tagline">Tests pass. The proof doesn't. A runnable tour of Anthropic's Rattle language, showing how contracts and AnTT catch bugs that unit tests miss.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#why">Why tests lie</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#quickstart">Quickstart</a></li>
+        <li><a href="#proof-gym">Proof Gym</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://github.com/shaonkabir8/rattle-by-example" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+        <li><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer">Anthropic Rattle</a></li>
+        <li><a href="https://github.com/shaonkabir8/rattle-by-example/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License (Apache-2.0)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#contributing">Contributing</a></li>
+        <li><a href="https://github.com/shaonkabir8/rattle-by-example/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing guide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Unofficial &amp; educational. Not affiliated with Anthropic. Rattle is an experimental research preview — not for production use.</p>
+    <p>© 2026 rattle-by-example · <a href="https://github.com/shaonkabir8/rattle-by-example" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+
+<div class="scroll-cta" id="scrollCta" aria-hidden="true">
+  <button type="button" id="scrollUp" aria-label="Scroll to top" title="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <div class="scroll-cta-divider" aria-hidden="true"></div>
+  <button type="button" id="scrollDown" aria-label="Scroll to bottom" title="Scroll to bottom">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="palette-backdrop" id="paletteBackdrop" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="visually-hidden">Search documentation</h2>
+    <div class="palette-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input class="palette-input" id="paletteInput" type="text" placeholder="Search docs…" autocomplete="off" spellcheck="false" aria-controls="paletteResults" aria-autocomplete="list">
+    </div>
+    <ul class="palette-results" id="paletteResults" role="listbox"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Jump</span>
+      <span><kbd>esc</kbd> Close</span>
+    </div>
+  </div>
+</div>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+
+<!-- Mermaid + draw animation + palette + view toggles + terminal playback -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Mermaid derives extra shades from these colours in JavaScript, so it needs real
+     colour values — a CSS "var(--x)" string makes it throw. Read the tokens' current
+     values from the page instead. (themeCSS below is plain CSS, so var() is fine there
+     and keeps the diagrams in step with the light/dark switch.) */
+  const rootStyle = getComputedStyle(document.documentElement);
+  const token = (name, fallback) => {
+    const v = rootStyle.getPropertyValue(name).trim();
+    return /^(#[0-9a-f]{3,8}|rgba?\(|hsla?\()/i.test(v) ? v : fallback;
+  };
+
+  const tone = (names, bg, line, fg) => {
+    const sel = suffix => names.map(n => `.node.${n} ${suffix}`).join(', ');
+    return `
+      ${sel('rect')}, ${sel('polygon')}, ${sel('path')} { fill: var(${bg}) !important; stroke: var(${line}) !important; }
+      ${sel('text')} { fill: var(${fg}) !important; }
+      ${sel('.nodeLabel')}, ${sel('.nodeLabel p')} { color: var(${fg}) !important; }`;
+  };
+
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: token('--rb-contract-bg', '#eef2ff'),
+      primaryTextColor: token('--rb-accent-fg', '#1e1b4b'),
+      primaryBorderColor: token('--rb-accent', '#4f46e5'),
+      lineColor: token('--rb-edge', '#7c5cff'),
+      secondaryColor: token('--rb-decision-bg', '#dbeafe'),
+      tertiaryColor: token('--rb-contract-bg', '#eef2ff'),
+      fontSize: '13px',
+    },
+    themeCSS: `
+      ${tone(['buggy'], '--rb-buggy-bg', '--rb-danger', '--rb-danger-fg')}
+      ${tone(['fixed'], '--rb-fixed-bg', '--rb-success', '--rb-success-fg')}
+      ${tone(['fail'], '--rb-fail-bg', '--rb-danger', '--rb-danger-fg')}
+      ${tone(['pass'], '--rb-pass-bg', '--rb-success', '--rb-success-fg')}
+      ${tone(['contract', 'domain'], '--rb-contract-bg', '--rb-accent', '--rb-accent-fg')}
+      ${tone(['decision', 'proof'], '--rb-decision-bg', '--rb-blue', '--rb-blue-fg')}
+      ${tone(['test'], '--rb-test-bg', '--rb-amber', '--rb-amber-fg')}
+      .edgePath path, .edgePaths path, .flowchart-link { stroke: var(--rb-edge) !important; }
+      .marker, .arrowMarkerPath { fill: var(--rb-edge) !important; stroke: var(--rb-edge) !important; }
+      .edgeLabel, .edgeLabel p, .labelBkg { background-color: var(--bg-elev) !important; color: var(--fg-muted) !important; }
+    `,
+  });
+
+  const diagramState = new Map();
+  const FLOW = { step: 0.42, node: 0.5, edge: 0.45, label: 0.3 };
+
+  /* Read the chart's shape (which box feeds which) so it can be drawn in reading order. */
+  function readGraph(svg) {
+    const nodes = Array.from(svg.querySelectorAll('.node'));
+    const byKey = new Map();
+    nodes.forEach(n => {
+      const m = /flowchart-(.+)-\d+$/.exec(n.id || '');
+      if (m) byKey.set(m[1], n);
+    });
+    const edges = Array.from(new Set(svg.querySelectorAll('.edgePaths path, path.flowchart-link')))
+      .filter(el => typeof el.getTotalLength === 'function')
+      .map(el => {
+        const id = el.getAttribute('data-id') || '';
+        const body = id.replace(/^L_/, '').replace(/_\d+$/, '');
+        let from = null, to = null;
+        for (let i = body.indexOf('_'); i > -1; i = body.indexOf('_', i + 1)) {
+          const a = body.slice(0, i), b = body.slice(i + 1);
+          if (byKey.has(a) && byKey.has(b)) { from = byKey.get(a); to = byKey.get(b); break; }
+        }
+        const label = id ? svg.querySelector('.edgeLabel .label[data-id="' + id + '"]') : null;
+        return { el, from, to, label: label ? label.closest('.edgeLabel') : null };
+      });
+
+    /* depth = longest route from a starting box; capped so a loop can't spin forever */
+    const depth = new Map(nodes.map(n => [n, 0]));
+    for (let pass = 0; pass < nodes.length; pass++) {
+      let changed = false;
+      edges.forEach(e => {
+        if (!e.from || !e.to) return;
+        const d = depth.get(e.from) + 1;
+        if (d > depth.get(e.to) && d <= nodes.length) { depth.set(e.to, d); changed = true; }
+      });
+      if (!changed) break;
+    }
+    const hasOut = new Set(edges.map(e => e.from).filter(Boolean));
+    const leaves = nodes.filter(n => !hasOut.has(n));
+    const loose = Array.from(svg.querySelectorAll('.edgeLabel')).filter(l => !edges.some(e => e.label === l));
+    return { nodes, edges, depth, leaves, loose };
+  }
+
+  function setupDiagramCard(card) {
+    const svg = card.querySelector('.mermaid svg');
+    if (!svg || prefersReduced) return;
+
+    const g = readGraph(svg);
+    if (!g.nodes.length) return;
+
+    const replayBtn = document.createElement('button');
+    replayBtn.className = 'flow-replay';
+    replayBtn.type = 'button';
+    replayBtn.setAttribute('aria-label', 'Replay diagram animation');
+    replayBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>' +
+        '<path d="M3 3v5h5"/>' +
+      '</svg><span>Replay</span>';
+    card.appendChild(replayBtn);
+
+    const labels = g.edges.map(e => e.label).filter(Boolean).concat(g.loose);
+    g.edges.forEach(e => {
+      e.len = e.el.getTotalLength();
+      e.marker = e.el.getAttribute('marker-end');
+    });
+
+    /* starting pose: nothing drawn yet */
+    function arm() {
+      card.classList.remove('is-drawn');
+      gsap.set(g.nodes, { autoAlpha: 0, scale: 0.82, transformOrigin: '50% 50%' });
+      gsap.set(labels, { autoAlpha: 0 });
+      g.edges.forEach(e => {
+        e.el.style.strokeDasharray = e.len + ' ' + e.len;
+        e.el.style.strokeDashoffset = String(e.len);
+        if (e.marker) e.el.removeAttribute('marker-end');   // arrowhead arrives with the line
+      });
+    }
+    /* finished pose: exactly the diagram Mermaid rendered */
+    function settle() {
+      g.edges.forEach(e => {
+        e.el.style.strokeDasharray = '';
+        e.el.style.strokeDashoffset = '';
+        if (e.marker) e.el.setAttribute('marker-end', e.marker);
+      });
+      gsap.set(g.nodes, { clearProps: 'opacity,visibility' });
+      gsap.set(labels, { clearProps: 'opacity,visibility' });
+      card.classList.add('is-drawn');
+    }
+
+    arm();
+    const tl = gsap.timeline({ paused: true, onComplete: settle });
+    g.nodes.forEach(n => {
+      tl.to(n, { autoAlpha: 1, scale: 1, duration: FLOW.node, ease: 'back.out(1.6)' }, g.depth.get(n) * FLOW.step);
+    });
+    g.edges.forEach((e, i) => {
+      const at = (e.from ? g.depth.get(e.from) * FLOW.step : i * 0.1) + 0.18;
+      tl.to(e.el, {
+        strokeDashoffset: 0, duration: FLOW.edge, ease: 'power2.inOut',
+        onComplete: () => { if (e.marker) e.el.setAttribute('marker-end', e.marker); },
+      }, at);
+      if (e.label) tl.to(e.label, { autoAlpha: 1, duration: FLOW.label, ease: 'power1.out' }, at + FLOW.edge * 0.45);
+    });
+    if (g.loose.length) tl.to(g.loose, { autoAlpha: 1, duration: FLOW.label }, '>-0.2');
+    /* a small "landed" beat on the outcome boxes */
+    if (g.leaves.length) {
+      tl.to(g.leaves, { scale: 1.06, duration: 0.18, ease: 'power2.out', stagger: 0.08 }, '>-0.05')
+        .to(g.leaves, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.5)', stagger: 0.08 }, '>-0.1');
+    }
+
+    ScrollTrigger.create({ trigger: card, start: 'top 85%', once: true, onEnter: () => tl.play() });
+
+    replayBtn.addEventListener('click', () => { tl.pause(0); arm(); tl.restart(); });
+
+    diagramState.set(card, { tl, settle });
+  }
+
+  mermaid.run().then(() => {
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll('.diagram-card').forEach(setupDiagramCard);
+      ScrollTrigger.refresh();
+    } else {
+      console.warn('GSAP or ScrollTrigger not loaded; diagrams remain static.');
+    }
+  }).catch(err => console.warn('Diagrams could not be drawn:', err));
+
+  document.querySelectorAll('.view-toggle').forEach(toggle => {
+    const card = toggle.closest('.diagram-card');
+    toggle.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view;
+        card.dataset.view = view;
+        toggle.querySelectorAll('.view-btn').forEach(b => {
+          b.setAttribute('aria-selected', b.dataset.view === view ? 'true' : 'false');
+        });
+        card.querySelectorAll('.example-code').forEach(code => {
+          code.hidden = code.dataset.code !== view;
+        });
+      });
+    });
+  });
+
+  window.addEventListener('beforeprint', () => {
+    diagramState.forEach(({ tl, settle }) => { if (tl) { tl.progress(1); settle(); } });
+  });
+
+  /* ---------- COMMAND PALETTE ---------- */
+  const paletteBackdrop = document.getElementById('paletteBackdrop');
+  const paletteInput = document.getElementById('paletteInput');
+  const paletteResults = document.getElementById('paletteResults');
+  const searchTrigger = document.getElementById('searchTrigger');
+
+  const paletteIndex = [];
+  document.querySelectorAll('.section h2, .section h3, .diagram-card h4').forEach(el => {
+    const section = el.closest('.section');
+    const card = el.closest('.diagram-card');
+    const sectionId = section?.id || '';
+    const secMeta = section?.querySelector('.sec-meta')?.textContent.trim() || '';
+    paletteIndex.push({
+      title: el.textContent.trim(),
+      context: secMeta.replace(/^[0-9]+ · /, ''),
+      target: card || el,
+      targetId: card ? null : sectionId,
+    });
+  });
+
+  let paletteOpen = false;
+  let currentResults = paletteIndex.slice();
+  let selectedIndex = 0;
+
+  function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+  function highlight(text, query) {
+    if (!query) return text;
+    const re = new RegExp(`(${escapeRegex(query)})`, 'gi');
+    return text.replace(re, '<mark>$1</mark>');
+  }
+
+  function renderResults(query) {
+    selectedIndex = 0;
+    const q = query.toLowerCase().trim();
+    currentResults = q
+      ? paletteIndex.filter(item =>
+          item.title.toLowerCase().includes(q) ||
+          item.context.toLowerCase().includes(q))
+      : paletteIndex.slice();
+    if (!currentResults.length) {
+      paletteResults.innerHTML = `<li class="palette-empty" role="presentation">No results for "${escapeHtml(query)}"</li>`;
+      return;
+    }
+    paletteResults.innerHTML = currentResults.map((item, i) => `
+      <li role="option" aria-selected="${i === 0}" data-index="${i}">
+        <span>${highlight(item.title, query)}</span>
+        <span class="palette-context">${escapeHtml(item.context || '')}</span>
+      </li>
+    `).join('');
+  }
+
+  function updateSelection() {
+    paletteResults.querySelectorAll('li[role="option"]').forEach((li, i) => {
+      li.setAttribute('aria-selected', i === selectedIndex ? 'true' : 'false');
+      if (i === selectedIndex) li.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function jumpTo(item) {
+    closePalette();
+    setTimeout(() => {
+      if (item.target) {
+        item.target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    }, 60);
+  }
+
+  function openPalette() {
+    paletteOpen = true;
+    paletteBackdrop.hidden = false;
+    requestAnimationFrame(() => paletteBackdrop.classList.add('open'));
+    paletteInput.value = '';
+    renderResults('');
+    setTimeout(() => paletteInput.focus(), 50);
+  }
+
+  function closePalette() {
+    paletteOpen = false;
+    paletteBackdrop.classList.remove('open');
+    setTimeout(() => { paletteBackdrop.hidden = true; }, 160);
+  }
+
+  paletteInput.addEventListener('input', e => renderResults(e.target.value));
+  paletteResults.addEventListener('click', e => {
+    const li = e.target.closest('li[role="option"]');
+    if (li) jumpTo(currentResults[parseInt(li.dataset.index, 10)]);
+  });
+  paletteBackdrop.addEventListener('click', e => {
+    if (e.target === paletteBackdrop) closePalette();
+  });
+  searchTrigger?.addEventListener('click', openPalette);
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      paletteOpen ? closePalette() : openPalette();
+      return;
+    }
+    if (!paletteOpen) return;
+    if (e.key === 'Escape') { closePalette(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); selectedIndex = Math.min(currentResults.length - 1, selectedIndex + 1); updateSelection(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); selectedIndex = Math.max(0, selectedIndex - 1); updateSelection(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (currentResults[selectedIndex]) jumpTo(currentResults[selectedIndex]); }
+  });
+
+  /* ---------- TERMINAL PLAYBACK ---------- */
+  document.querySelectorAll('[data-stream]').forEach(block => {
+    const lines = block.querySelectorAll('.stream-line');
+    if (!lines.length) return;
+    gsap.set(lines, { opacity: prefersReduced ? 1 : 0 });
+    if (prefersReduced) return;
+    ScrollTrigger.create({
+      trigger: block,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => {
+        gsap.to(lines, {
+          opacity: 1,
+          duration: 0.18,
+          stagger: 0.11,
+          ease: 'none',
+        });
+      },
+    });
+    if (ScrollTrigger.isInViewport(block)) {
+      gsap.to(lines, { opacity: 1, duration: 0.18, stagger: 0.11, ease: 'none' });
+    }
+  });
+</script>
+
+<!-- Copy buttons on every code block -->
+<script>
+(function() {
+  const copyIcon = '<svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  const checkIcon = '<svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  document.querySelectorAll('.code-block, .example-code, .output-stream').forEach(block => {
+    if (block.querySelector('.code-copy-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'code-copy-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.innerHTML = copyIcon + checkIcon;
+    block.appendChild(btn);
+    btn.addEventListener('click', async () => {
+      const codeEl = block.querySelector('code');
+      const text = (codeEl ? codeEl.textContent : block.textContent).trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.classList.add('copied');
+        btn.setAttribute('aria-label', 'Copied!');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.setAttribute('aria-label', 'Copy code');
+        }, 1600);
+      } catch(e) { /* clipboard unavailable */ }
+    });
+  });
+})();
+</script>
+
+<!-- Page interactions -->
+<script>
+(function() {
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const meta = document.getElementById('metaThemeColor');
+  function setTheme(dark) {
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (meta) meta.setAttribute('content', dark ? '#08080c' : '#fafafa');
+    try { localStorage.setItem('rb-theme', dark ? 'dark' : 'light'); } catch(e) {}
+  }
+  toggle.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') !== 'dark');
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const rail = document.getElementById('rail');
+  const backdrop = document.getElementById('railBackdrop');
+  function closeRail() { rail.classList.remove('open'); backdrop.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
+  menuToggle.addEventListener('click', () => {
+    const open = rail.classList.toggle('open');
+    backdrop.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  backdrop.addEventListener('click', closeRail);
+  rail.querySelectorAll('a').forEach(a => a.addEventListener('click', closeRail));
+
+  const typed = document.getElementById('typed');
+  const tabs = document.querySelectorAll('.pkg-tab');
+  const commands = {
+    fast: 'curl -fsSL https://raw.githubusercontent.com/mikamika06/rattleup/main/install.sh | sh',
+    source: 'git clone https://github.com/anthropics/rattle && cd rattle/rattle && ./bootstrap.sh'
+  };
+  let currentTab = 'fast';
+  let typingTl = null;
+
+  function typeCommand(cmd) {
+    if (typingTl) typingTl.kill();
+    typed.textContent = '';
+    const proxy = { chars: 0 };
+    typingTl = gsap.to(proxy, {
+      chars: cmd.length,
+      duration: cmd.length * 0.028,
+      ease: 'none',
+      onUpdate() { typed.textContent = cmd.slice(0, Math.floor(proxy.chars)); },
+      onComplete() { typed.textContent = cmd; }
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      currentTab = tab.id === 'tab-fast' ? 'fast' : 'source';
+      typeCommand(commands[currentTab]);
+    });
+  });
+  typeCommand(commands.fast);
+
+  const copyBtn = document.getElementById('copyInstall');
+  const copyWrap = document.getElementById('copyWrap');
+  const copyStatus = document.getElementById('copyStatus');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(commands[currentTab]);
+      copyWrap.classList.add('copied');
+      copyStatus.textContent = 'Copied!';
+      setTimeout(() => { copyWrap.classList.remove('copied'); copyStatus.textContent = ''; }, 1800);
+    } catch(e) { copyStatus.textContent = 'Copy failed'; }
+  });
+
+  const cta = document.getElementById('scrollCta');
+  let ctaVisible = false;
+  window.addEventListener('scroll', () => {
+    const shouldShow = window.scrollY > 400;
+    if (shouldShow !== ctaVisible) {
+      ctaVisible = shouldShow;
+      if (ctaVisible) {
+        cta.classList.add('visible');
+        gsap.fromTo(cta, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.52, ease: 'back.out(1.7)' });
+      } else {
+        gsap.to(cta, { scale: 0.85, opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: () => cta.classList.remove('visible') });
+      }
+    }
+  }, { passive: true });
+  document.getElementById('scrollUp').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('scrollDown').addEventListener('click', () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+
+  const header = document.querySelector('.site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  const railLinks = [...document.querySelectorAll('.rail-list a')];
+  const sections = railLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        railLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => obs.observe(s));
+})();
+</script>
+
+<!-- Motion: hero intro, scroll reveals, row/code/detail animations, spring hover, parallax -->
+<script>
+/* Motion layer — ported from index(8).html (js/motion.js) and adapted to this page's markup.
+   Additive only: without GSAP, or with reduced motion, the page stays exactly as it was. */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger, CustomEase = window.CustomEase;
+  if (!gsap || !ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (CustomEase) gsap.registerPlugin(CustomEase);
+
+  var RISE = 20;
+  var HERO = { duration: 0.7, stagger: 0.1 };
+  var REVEAL = { duration: 0.6, stagger: 0.08, start: "top 88%", footerStart: "top bottom" };
+  var ROWS = { delay: 0.15, stagger: 0.09, slide: 12 };
+  var CODE = { delay: 0.12, stagger: 0.07, slide: 10 };
+  var DETAIL = { delay: 0.15, footerDelay: 0.3 };
+  var HOVER_DURATION = 0.3;
+  var PARALLAX_MAX = 6;
+  var LIFT = "rgba(0, 0, 0, 0.14) 0px 10px 24px -12px";
+  var NO_SHADOW = "rgba(0, 0, 0, 0) 0px 0px 0px 0px";
+  var HOVERABLE = [
+    { sel: ".button", scale: 1.03, lift: true },
+    { sel: ".diagram-card", scale: 1.015, lift: true },
+    { sel: ".callout", scale: 1.01, lift: false }
+  ];
+  var HOVER_SEL = HOVERABLE.map(function (h) { return h.sel; }).join(",");
+  var STAGGER_PARENTS = ".diagram-grid, ul, ol";
+  var shown = function (el) { return el && !el.hidden; };
+  var hovered = new WeakSet(), revealing = new WeakSet();
+  var ease = CustomEase ? CustomEase.create("apple", "0.25,0.1,0.25,1") : "power2.out";
+
+  function spring(p) {
+    if (p >= 1) return 1;
+    var w0 = Math.sqrt(120), zeta = 18 / (2 * w0), wd = w0 * Math.sqrt(1 - zeta * zeta), t = p * 0.6;
+    return 1 - Math.exp(-zeta * w0 * t) * (Math.cos(wd * t) + zeta * w0 / wd * Math.sin(wd * t));
+  }
+  function hide(el) {
+    var tp = getComputedStyle(el).transitionProperty;
+    if (/\b(all|opacity|transform)\b/.test(tp)) el.style.transition = "none";
+    el.style.opacity = "0";
+    revealing.add(el);
+  }
+  function rest(el) {
+    revealing.delete(el);
+    gsap.set(el, { clearProps: hovered.has(el) ? "opacity,transition" : "opacity,transform,transition" });
+  }
+  function rise(duration, stagger) {
+    return [
+      { opacity: 0, y: RISE },
+      { opacity: 1, y: 0, duration: duration, ease: ease, stagger: stagger || 0, onComplete: function () { this.targets().forEach(rest); } }
+    ];
+  }
+  var q = function (root, sel) { return [].slice.call(root.querySelectorAll(sel)).filter(shown); };
+
+  /* ---------- collect ---------- */
+  var heroEl = document.querySelector(".hero");
+  var hero = !heroEl ? [] : [
+    [heroEl.querySelector(".eyebrow"), heroEl.querySelector(".hero-title")],
+    [heroEl.querySelector(".hero-lede")],
+    [heroEl.querySelector(".terminal")],
+    [heroEl.querySelector(".hero-actions")]
+  ].map(function (g) { return g.filter(shown); }).filter(function (g) { return g.length; });
+
+  var reveals = [];
+  document.querySelectorAll("#main .section").forEach(function (s) {
+    var blocks = [], items = [];
+    [].slice.call(s.children).filter(shown).forEach(function (c) {
+      if (c.matches(STAGGER_PARENTS)) items.push.apply(items, c.children); else blocks.push(c);
+    });
+    if (blocks.length || items.length) reveals.push({ trigger: s, blocks: blocks, items: items });
+  });
+  var footer = document.querySelector(".site-footer");
+  if (footer) {
+    var fm = footer.querySelector(".footer-main");
+    var others = [].slice.call(footer.children).filter(function (c) { return c !== fm; });
+    reveals.push({ trigger: footer, blocks: [], items: [].concat(fm ? [].slice.call(fm.children) : [], others).filter(shown) });
+  }
+
+  var tables = q(document, "#main .section > .table-wrap table").map(function (table) {
+    return { table: table, rows: q(table, "tr").map(function (tr) { return [].slice.call(tr.children); }) };
+  });
+
+  var details = [];
+  q(document, "#main .section > .callout").forEach(function (box) {
+    details.push({ trigger: box, parts: [{ els: q(box, ".ic"), pop: true, at: 0.2 }] });
+  });
+  if (heroEl) {
+    var dot = q(heroEl, ".eyebrow .dot");
+    if (dot.length) details.push({ trigger: heroEl, delay: 0.45, parts: [{ els: dot, pop: true, at: 0 }] });
+  }
+  if (footer) {
+    footer.querySelectorAll(".footer-col").forEach(function (col) {
+      details.push({ trigger: col, start: REVEAL.footerStart, delay: DETAIL.footerDelay, parts: [{ els: q(col, "li"), x: -8, at: 0, stagger: 0.05 }] });
+    });
+  }
+  details = details.filter(function (g) { return g.parts[0].els.length; });
+
+  var all = [].concat(
+    hero.reduce(function (a, g) { return a.concat(g); }, []),
+    reveals.reduce(function (a, g) { return a.concat(g.blocks, g.items); }, []),
+    tables.reduce(function (a, t) { return a.concat.apply(a, t.rows); }, []),
+    details.reduce(function (a, g) { return a.concat(g.parts[0].els); }, [])
+  );
+  all.forEach(hide);
+
+  /* ---------- hero intro ---------- */
+  var intro = gsap.timeline({ onComplete: initParallax });
+  hero.forEach(function (group, i) { intro.fromTo(group, rise(HERO.duration)[0], rise(HERO.duration)[1], i * HERO.stagger); });
+
+  /* ---------- section + footer reveals ---------- */
+  reveals.forEach(function (g) {
+    var tl = gsap.timeline({ scrollTrigger: { trigger: g.trigger, start: g.trigger.matches(".site-footer") ? REVEAL.footerStart : REVEAL.start, once: true } });
+    if (g.blocks.length) tl.fromTo(g.blocks, rise(REVEAL.duration)[0], rise(REVEAL.duration)[1], 0);
+    if (g.items.length) tl.fromTo(g.items, rise(REVEAL.duration, REVEAL.stagger)[0], rise(REVEAL.duration, REVEAL.stagger)[1], g.blocks.length ? REVEAL.stagger : 0);
+  });
+
+  /* ---------- table rows slide in ---------- */
+  tables.forEach(function (t) {
+    var tl = gsap.timeline({ delay: ROWS.delay, scrollTrigger: { trigger: t.table, start: REVEAL.start, once: true } });
+    t.rows.forEach(function (cells, i) {
+      tl.fromTo(cells, { opacity: 0, x: -ROWS.slide }, { opacity: 1, x: 0, duration: REVEAL.duration, ease: ease, onComplete: function () { this.targets().forEach(rest); } }, i * ROWS.stagger);
+    });
+  });
+
+  /* ---------- small details: icon pops, footer links ---------- */
+  details.forEach(function (g) {
+    var tl = gsap.timeline({ delay: g.delay == null ? DETAIL.delay : g.delay, scrollTrigger: { trigger: g.trigger, start: g.start || REVEAL.start, once: true } });
+    g.parts.forEach(function (p) {
+      var to = { opacity: 1, duration: REVEAL.duration, stagger: p.stagger || 0, onComplete: function () { this.targets().forEach(rest); } };
+      if (p.pop) { to.scale = 1; to.ease = spring; } else { to.x = 0; to.y = 0; to.ease = ease; }
+      tl.fromTo(p.els, p.pop ? { opacity: 0, scale: 0.4 } : { opacity: 0, x: p.x || 0, y: p.y || 0 }, to, p.at);
+    });
+  });
+
+  /* ---------- code samples play in line by line ---------- */
+  var playing = new WeakMap();
+  var balanced = function (line) { return (line.match(/<span/g) || []).length === (line.match(/<\/span>/g) || []).length; };
+  function playCode(block, delay) {
+    if (!block || block.hidden) return;
+    var code = block.querySelector("code") || block;
+    if (playing.get(code)) playing.get(code)();
+    var btn = code.querySelector(".code-copy-btn");
+    if (btn) btn.remove();
+    var html = code.innerHTML, lines = html.split("\n");
+    var tl = gsap.timeline({ delay: delay == null ? CODE.delay : delay });
+    var done = function () {
+      tl.kill();
+      code.innerHTML = html;
+      if (btn) code.appendChild(btn);
+      playing.delete(code);
+    };
+    playing.set(code, done);
+    if (lines.every(balanced)) {
+      code.innerHTML = lines.map(function (l) { return '<span class="motion-line">' + l + "</span>"; }).join("\n");
+      if (btn) code.appendChild(btn);
+      tl.fromTo(code.querySelectorAll(".motion-line"), { opacity: 0, x: -CODE.slide }, { opacity: 1, x: 0, duration: 0.45, ease: ease, stagger: CODE.stagger }, 0.1);
+    } else {
+      if (btn) code.appendChild(btn);
+      tl.fromTo(code, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: ease, clearProps: "opacity" }, 0.1);
+    }
+    tl.eventCallback("onComplete", done);
+  }
+  document.querySelectorAll("#main .code-block").forEach(function (block) {
+    ScrollTrigger.create({ trigger: block, start: REVEAL.start, once: true, onEnter: function () { playCode(block, 0.3); } });
+  });
+  document.querySelectorAll("#main .diagram-card").forEach(function (card) {
+    if (!card.querySelector(".example-code")) return;
+    ScrollTrigger.create({ trigger: card, start: REVEAL.start, once: true, onEnter: function () { playCode(card.querySelector(".example-code:not([hidden])"), 0.5); } });
+  });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".view-btn");
+    if (!btn) return;
+    /* the page's own toggle handler runs first; wait a tick so the right sample is visible */
+    setTimeout(function () {
+      var card = btn.closest(".diagram-card");
+      if (card) playCode(card.querySelector(".example-code:not([hidden])"), 0);
+    }, 0);
+  });
+
+  /* ---------- keep triggers honest when diagrams render / layout shifts ---------- */
+  var main = document.getElementById("main");
+  if (main && "ResizeObserver" in window) {
+    var pending = null;
+    new ResizeObserver(function () {
+      if (pending) pending.kill();
+      pending = gsap.delayedCall(0.2, function () { ScrollTrigger.refresh(); });
+    }).observe(main);
+  }
+
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  /* ---------- spring hover ---------- */
+  var baseShadow = new WeakMap();
+  var config = function (el) { return HOVERABLE.find(function (h) { return el.matches(h.sel); }); };
+  var base = function (el) {
+    if (!baseShadow.has(el)) {
+      var s = getComputedStyle(el).boxShadow;
+      baseShadow.set(el, s === "none" ? NO_SHADOW : /\),/.test(s) || /px,/.test(s) ? null : s);
+    }
+    return baseShadow.get(el);
+  };
+  document.addEventListener("pointerover", function (e) {
+    var el = e.target.closest && e.target.closest(HOVER_SEL);
+    if (!el || hovered.has(el) || e.pointerType === "touch") return;
+    var h = config(el), from = h.lift ? base(el) : null;
+    hovered.add(el);
+    gsap.to(el, { scale: h.scale, duration: HOVER_DURATION, ease: spring, overwrite: "auto" });
+    if (from) gsap.fromTo(el, { boxShadow: from }, { boxShadow: LIFT, duration: HOVER_DURATION, ease: ease, overwrite: "auto" });
+  });
+  document.addEventListener("pointerout", function (e) {
+    var el = e.target.closest && e.target.closest(HOVER_SEL);
+    if (!el || !hovered.has(el) || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+    var h = config(el), to = h.lift ? base(el) : null;
+    hovered.delete(el);
+    gsap.to(el, { scale: 1, duration: HOVER_DURATION, ease: spring, overwrite: "auto", onComplete: function () {
+      if (!hovered.has(el) && !revealing.has(el)) gsap.set(el, { clearProps: "transform" });
+    } });
+    if (to) gsap.to(el, { boxShadow: to, duration: HOVER_DURATION, ease: ease, overwrite: "auto", onComplete: function () {
+      if (!hovered.has(el)) gsap.set(el, { clearProps: "boxShadow" });
+    } });
+  });
+
+  /* ---------- hero terminal parallax ---------- */
+  function initParallax() {
+    if (!heroEl || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var t = heroEl.querySelector(".terminal");
+    if (!shown(t)) return;
+    heroEl.addEventListener("pointermove", function (e) {
+      var r = heroEl.getBoundingClientRect();
+      var nx = ((e.clientX - r.left) / r.width - 0.5) * 2, ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      gsap.to(t, { x: nx * PARALLAX_MAX, y: ny * PARALLAX_MAX, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+    });
+    heroEl.addEventListener("pointerleave", function () {
+      gsap.to(t, { x: 0, y: 0, duration: 0.6, ease: ease, overwrite: "auto", clearProps: "transform" });
+    });
+  }
+})();
+</script>
+</body>
+</html>
